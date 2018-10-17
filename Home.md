@@ -64,21 +64,20 @@ pip install moac-tester
 
 
 
-### Running the tests
+### 运行测试
 
-You can run the tests with:
+你可以用以下命令运行测试:
 
 ```sh
 py.test tests
 ```
 
-Or you can install `tox` to run the full test suite.
+或者你可以安装 `tox`来运行全部的测试用例.
 
 
-# Documentation
+# 文档
 
-## Input and output data formats
-
+## 输入和输出数据格式
 The moac tester library strictly enforces the following input formats and
 types.
 
