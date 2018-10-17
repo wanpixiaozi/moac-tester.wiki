@@ -78,49 +78,47 @@ py.test tests
 # 文档
 
 ## 输入和输出数据格式
-The moac tester library strictly enforces the following input formats and
-types.
+墨客测试库严格遵循以下输入格式和类型.
 
-* Hexidecimal values **must** be text (not byte) strings.  The `0x` prefix is optional.
-* Any address which contains mixed-case alpha characters will be validated as a checksummed address as specified by [EIP-55](https://github.com/Moac/EIPs/blob/master/EIPS/eip-55.md)
-* 32-byte hashes **must** be hexidecimal encoded.
-* Numeric values **must** be in their integer representation.
+* 16进制值 **必须**为文本 (不是字节) 字符串.  `0x`前缀是可选的.
+* 所有包含混合α字符的任何地址必须经过[EIP-55](https://github.com/Moac/EIPs/blob/master/EIPS/eip-55.md)校验
+* 32字节哈希值 **必须** 是16进制编码.
+* 数字值 **必须** 是整形.
 
-Similarly, Moac tester ensures that return values conform to similar rules.
+类似的, 墨客测试组件保证返回值符合类似的规则.
 
-* 32-byte hashes will be returned in their hexidecimal encoded representation.
-* Addresses will be returned in their hexidecimal representation and EIP55 checksummed.
-* Numeric values will be returned as integers.
+* 32字节哈希值必须是16进制编码.
+* 返回的地址必须是16进制并且经过EIP55校验
+* 数字值必须用整形返回.
 
 
-## Block Numbers
+## 块数字
 <a id="block-numbers"></a>
 
-Any `block_number` parameter will accept the following string values.
+`block_number` 必须是下列的字符串.
 
-* `'latest'`: for the latest mined block.
-* `'pending'`: for the current un-mined block.
-* `'earliest'`: for the genesis block.
+* `'latest'`: 表示当前挖出的区块.
+* `'pending'`: 表示当前没有挖出的区块.
+* `'earliest'`: 表示创始区块.
 
-> Note: These **must** be text strings (not byte strings)
+> 注意: 这些 **必须** 是文本字符串 (不是字节字符串)
 
 
 ## `moac_tester.MoacTester`
 
 ### API
 
-### Instantiation
+### 实例化
 
 * `moac_tester.MoacTester(backend=None, validator=None, normalizer=None, auto_mine_transactions=True, fork_blocks=None)`
 
-The `MoacTester` object is the sole API entrypoint.  Instantiation of this
-object accepts the following parameters.
+`MoacTester`对象是唯一的API入口点. 实例化这个对象使用下列参数.
 
-- `backend`: The chain backend being used.  See the [chain backends](#backends)
-- `validator`: The validator to used.  See the [validators](#validation)
+- `backend`: 链的后端.  See the [chain backends](#backends)
+- `validator`: 使用的验证器.  See the [validators](#validation)
 - `normalizer`: The normalizer to used.  See the [normalizers](#normalization)
-- `auto_mine_transactions`: If *truthy* transactions will be automatically mined at the time they are submitted.  See [`enable_auto_mine_transactions`](#api-enable_auto_mine_transactions) and [`disable_auto_mine_transactions`](#api-disable_auto_mine_transactions).
-- `fork_blocks`: configures which block numbers the various network hard fork rules will be activated.  See [fork-rules](#fork-rules)
+- `auto_mine_transactions`: 如果交易是*真实*的 会自动挖矿当提交的时候t.  See [`enable_auto_mine_transactions`](#api-enable_auto_mine_transactions) and [`disable_auto_mine_transactions`](#api-disable_auto_mine_transactions).
+- `fork_blocks`: 设置块编号，各种网络硬分叉规则将被激活  See [fork-rules](#fork-rules)
 
 
 ```python
@@ -131,10 +129,10 @@ object accepts the following parameters.
 ```
 
 
-### Fork Rules
+### 产生规则
 <a id="fork-rules"></a>
 
-Moac tester uses the Byzantium rules, starting at block 0.
+墨客测试套件使用拜占庭规则, 从0区块开始.
 
 ### Time Travel
 <a id="time-travel"></a>
